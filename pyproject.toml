@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cinepy"
+version = "0.2.0"
+description = "Local-first, code-first video editing and motion graphics engine for Python."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "cinepy contributors" }]
+keywords = ["video", "animation", "motion-graphics", "ffmpeg", "captions", "editing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Graphics",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+opencv = ["opencv-python>=4.8"]
+audio = ["soundfile>=0.12", "scipy>=1.10"]
+rich = ["rich>=13.0"]
+tts = ["pyttsx3>=2.90"]
+whisper = ["faster-whisper>=1.0"]
+all = [
+    "opencv-python>=4.8",
+    "soundfile>=0.12",
+    "scipy>=1.10",
+    "rich>=13.0",
+]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.10",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+cinepy = "cinepy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cinepy = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+warn_unused_ignores = true
+ignore_missing_imports = true
